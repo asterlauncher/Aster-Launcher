@@ -34,7 +34,8 @@ try {
   assert.ok(home.includes('class="launcher-preview"'));
   assert.ok(home.includes("Aster Launcher showing the Minecraft game page"));
   assert.ok(home.includes('class="brand-mark"'));
-  assert.ok(home.includes('src="/aster-icon.png"'));
+  assert.ok(home.includes('src="/aster-logo.png"'));
+  assert.ok(home.includes('rel="icon" href="/aster-logo.png"'));
   assert.ok(!home.includes("Ready when<br>you are."));
   assert.ok(!home.includes("closing-section"));
   assert.ok(!home.includes("Built around"));

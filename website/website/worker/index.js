@@ -334,7 +334,7 @@ function shell({ title, description, path, content }) {
   <meta name="theme-color" content="#030303">
   <meta name="description" content="${description}">
   <link rel="canonical" href="https://asterlauncher.com${path}">
-  <link rel="icon" href="/aster-icon.png" type="image/png">
+  <link rel="icon" href="/aster-logo.png" type="image/png">
   <title>${title}</title>
   <style>${styles}</style>
 </head>
@@ -361,7 +361,7 @@ function home() {
             <video src="/aster-core-loop.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
           </div>
           <div class="core-copy">
-            <div class="brand-lockup"><img class="brand-mark" src="/aster-icon.png" alt=""><p class="brand-label">ASTER LAUNCHER</p></div>
+            <div class="brand-lockup"><img class="brand-mark" src="/aster-logo.png" alt=""><p class="brand-label">ASTER LAUNCHER</p></div>
             <h1 id="hero-title">Your mods.<br>One launcher.</h1>
             <p class="intro">Manage your games, mods and profiles in one place.</p>
             <div class="actions">
