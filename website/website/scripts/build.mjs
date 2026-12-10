@@ -16,6 +16,10 @@ await cp(resolve(root, "assets", "aster-logo.png"), resolve(dist, "public", "ast
 await cp(resolve(root, "assets", "aster-core-loop.mp4"), resolve(dist, "public", "aster-core-loop.mp4"));
 await cp(resolve(root, "assets", "launcher-preview.png"), resolve(dist, "public", "launcher-preview.png"));
 await cp(
+  resolve(root, "assets", "Aster_0.1.77_x64-setup.exe"),
+  resolve(dist, "public", "downloads", "Aster_0.1.77_x64-setup.exe"),
+);
+await cp(
   resolve(root, "assets", "Aster-Launcher-0.9.0-Windows-x64-Setup.exe"),
   resolve(dist, "public", "downloads", "Aster-Launcher-0.9.0-Windows-x64-Setup.exe"),
 );

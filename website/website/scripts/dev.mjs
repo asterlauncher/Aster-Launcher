@@ -8,7 +8,7 @@ const iconPath = resolve(import.meta.dirname, "..", "assets", "aster-icon.png");
 const logoPath = resolve(import.meta.dirname, "..", "assets", "aster-logo.png");
 const videoPath = resolve(import.meta.dirname, "..", "assets", "aster-core-loop.mp4");
 const previewPath = resolve(import.meta.dirname, "..", "assets", "launcher-preview.png");
-const installerPath = resolve(import.meta.dirname, "..", "assets", "Aster-Launcher-0.9.0-Windows-x64-Setup.exe");
+const installerPath = resolve(import.meta.dirname, "..", "assets", "Aster_0.1.77_x64-setup.exe");
 
 async function sendFile(incoming, outgoing, path, contentType) {
   const file = await readFile(path);
@@ -61,8 +61,8 @@ const server = createServer(async (incoming, outgoing) => {
       await sendFile(incoming, outgoing, previewPath, "image/png");
       return;
     }
-    if (requestUrl.pathname === "/downloads/Aster-Launcher-0.9.0-Windows-x64-Setup.exe") {
-      outgoing.setHeader("content-disposition", 'attachment; filename="Aster-Launcher-0.9.0-Windows-x64-Setup.exe"');
+    if (requestUrl.pathname === "/downloads/Aster_0.1.77_x64-setup.exe") {
+      outgoing.setHeader("content-disposition", 'attachment; filename="Aster_0.1.77_x64-setup.exe"');
       await sendFile(incoming, outgoing, installerPath, "application/vnd.microsoft.portable-executable");
       return;
     }

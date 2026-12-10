@@ -24,8 +24,8 @@ try {
 
   const home = await (await site.fetch(new Request("https://aster.test/"))).text();
   assert.ok(home.includes("Download for Windows"));
-  assert.ok(home.includes("VERSION 0.9.0 · WINDOWS 64-BIT"));
-  assert.ok(home.includes('href="/downloads/Aster-Launcher-0.9.0-Windows-x64-Setup.exe"'));
+  assert.ok(home.includes("VERSION 0.1.77 · WINDOWS 64-BIT"));
+  assert.ok(home.includes('href="/downloads/Aster_0.1.77_x64-setup.exe"'));
   assert.ok(!home.includes("In development"));
   assert.ok(!home.includes("no download yet"));
   assert.ok(home.includes("ambient-pixels"));
@@ -58,7 +58,7 @@ try {
   assert.equal(download.status, 302);
   assert.equal(
     download.headers.get("location"),
-    "https://aster.test/downloads/Aster-Launcher-0.9.0-Windows-x64-Setup.exe",
+    "https://aster.test/downloads/Aster_0.1.77_x64-setup.exe",
   );
   assert.equal((await site.fetch(new Request("https://aster.test/changelog"))).status, 404);
 
@@ -68,4 +68,4 @@ try {
   globalThis.fetch = originalFetch;
 }
 
-console.log("Website routes and Aster 0.9.0 download passed.");
+console.log("Website routes and Aster 0.1.77 download passed.");

@@ -1,6 +1,6 @@
 const REPOSITORY_URL = "https://github.com/asterlauncher/Aster-Launcher";
-const DOWNLOAD_URL = "/downloads/Aster-Launcher-0.9.0-Windows-x64-Setup.exe";
-const CURRENT_VERSION = "0.9.0";
+const DOWNLOAD_URL = "/downloads/Aster_0.1.77_x64-setup.exe";
+const CURRENT_VERSION = "0.1.77";
 
 const securityHeaders = {
   "content-security-policy":
@@ -434,7 +434,7 @@ function legal() {
       <h2>Third-party content</h2>
       <p>Games, mods and other community content remain the property of their respective owners. Their licenses and terms apply.</p>
       <h2>Current release</h2>
-      <p>Aster Launcher ${CURRENT_VERSION} is available as a public Windows build.</p>`,
+      <p>Aster Launcher ${CURRENT_VERSION} is available as a public Windows test build.</p>`,
   });
 }
 
