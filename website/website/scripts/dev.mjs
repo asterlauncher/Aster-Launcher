@@ -6,6 +6,7 @@ import site from "../worker/index.js";
 const port = Number.parseInt(process.env.PORT ?? "4173", 10);
 const iconPath = resolve(import.meta.dirname, "..", "assets", "aster-icon.png");
 const videoPath = resolve(import.meta.dirname, "..", "assets", "aster-core-loop.mp4");
+const previewPath = resolve(import.meta.dirname, "..", "assets", "launcher-preview.png");
 const installerPath = resolve(import.meta.dirname, "..", "assets", "Aster-Launcher-0.9.0-Windows-x64-Setup.exe");
 
 async function sendFile(incoming, outgoing, path, contentType) {
@@ -49,6 +50,10 @@ const server = createServer(async (incoming, outgoing) => {
     }
     if (requestUrl.pathname === "/aster-core-loop.mp4") {
       await sendFile(incoming, outgoing, videoPath, "video/mp4");
+      return;
+    }
+    if (requestUrl.pathname === "/launcher-preview.png") {
+      await sendFile(incoming, outgoing, previewPath, "image/png");
       return;
     }
     if (requestUrl.pathname === "/downloads/Aster-Launcher-0.9.0-Windows-x64-Setup.exe") {

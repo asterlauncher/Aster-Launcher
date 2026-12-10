@@ -141,6 +141,24 @@ const SITE_JS = `
   window.addEventListener("pointerleave", () => { pointerEnergy = 0; });
   mediaQuery.addEventListener?.("change", restartPixels);
 
+  const launcherPreview = document.querySelector(".launcher-preview");
+  const resetPreview = () => {
+    launcherPreview?.style.removeProperty("--preview-rx");
+    launcherPreview?.style.removeProperty("--preview-ry");
+    launcherPreview?.style.removeProperty("--preview-lift");
+  };
+  launcherPreview?.addEventListener("pointermove", (event) => {
+    if (mediaQuery.matches || event.pointerType === "touch") return;
+    const bounds = launcherPreview.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    launcherPreview.style.setProperty("--preview-rx", (4 - y * 7) + "deg");
+    launcherPreview.style.setProperty("--preview-ry", (x * 12) + "deg");
+    launcherPreview.style.setProperty("--preview-lift", "-8px");
+  }, { passive: true });
+  launcherPreview?.addEventListener("pointerleave", resetPreview);
+  mediaQuery.addEventListener?.("change", resetPreview);
+
   const revealItems = Array.from(document.querySelectorAll("[data-reveal]"));
   if (mediaQuery.matches || !("IntersectionObserver" in window)) {
     revealItems.forEach((item) => item.classList.add("is-visible"));
@@ -217,17 +235,37 @@ h1{margin:0;max-width:340px;font-size:clamp(28px,7.7vw,38px);font-weight:480;let
 }
 .scroll-cue span{color:#bbb;font-size:15px;animation:scrollPulse 1.8s ease-in-out infinite}
 .content-section{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:90px 24px}
-.section-card{width:min(900px,100%);border:1px solid var(--line);background:rgba(4,4,4,.94);box-shadow:0 34px 90px rgba(0,0,0,.48)}
-.section-head{display:grid;grid-template-columns:90px 1fr 1fr;gap:32px;padding:42px;border-bottom:1px solid var(--line)}
-.section-number{margin:5px 0 0;color:#737373;font-size:10px;font-weight:650;letter-spacing:.16em}
-.section-head h2,.closing-card h2{margin:0;font-size:clamp(32px,5vw,54px);font-weight:480;letter-spacing:-.04em;line-height:1.02}
-.section-head p{margin:3px 0 0;color:var(--muted);font-size:14px;line-height:1.65}
-.feature-list{display:grid;grid-template-columns:repeat(3,1fr)}
-.feature{min-height:215px;padding:31px;border-right:1px solid var(--line)}
-.feature:last-child{border-right:0}
-.feature-index{display:block;margin-bottom:62px;color:#6f6f6f;font-size:10px;letter-spacing:.14em}
-.feature h3{margin:0 0 11px;font-size:18px;font-weight:520}
-.feature p{margin:0;color:#888;font-size:13px;line-height:1.6}
+.launcher-preview-section{overflow:visible;padding-left:clamp(22px,6vw,90px);padding-right:clamp(22px,6vw,90px)}
+.launcher-showcase{width:min(1180px,92vw);perspective:1500px;perspective-origin:50% 42%}
+.preview-scene{position:relative;padding:7vw 4vw 8vw;transform-style:preserve-3d}
+.preview-scene::before{
+  content:"";position:absolute;z-index:-1;left:8%;right:5%;bottom:1%;height:28%;
+  background:radial-gradient(ellipse at center,rgba(255,255,255,.14),rgba(255,255,255,.035) 35%,transparent 72%);
+  filter:blur(38px);transform:rotate(-3deg)
+}
+.launcher-preview{
+  --preview-rx:5deg;--preview-ry:-9deg;--preview-lift:0px;
+  position:relative;margin:0;transform-style:preserve-3d;
+  transform:translateY(var(--preview-lift)) rotateX(var(--preview-rx)) rotateY(var(--preview-ry));
+  transition:transform .28s cubic-bezier(.2,.8,.2,1);will-change:transform
+}
+.launcher-preview::before{
+  content:"";position:absolute;z-index:-2;inset:22px -22px -22px 22px;
+  border:1px solid rgba(255,255,255,.14);background:#050505;
+  transform:translateZ(-36px);box-shadow:0 48px 80px rgba(0,0,0,.72)
+}
+.launcher-preview::after{
+  content:"";position:absolute;z-index:2;inset:1px;pointer-events:none;
+  background:linear-gradient(112deg,rgba(255,255,255,.15),transparent 16%,transparent 72%,rgba(255,255,255,.055));
+  box-shadow:inset 0 0 45px rgba(0,0,0,.35);transform:translateZ(30px)
+}
+.launcher-preview-frame{
+  position:relative;z-index:1;padding:5px;border:1px solid rgba(255,255,255,.42);background:#080808;
+  box-shadow:0 30px 75px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.05);
+  transform:translateZ(28px)
+}
+.launcher-preview img{display:block;width:100%;height:auto;background:#050505}
+.closing-card h2{margin:0;font-size:clamp(32px,5vw,54px);font-weight:480;letter-spacing:-.04em;line-height:1.02}
 .closing-section{min-height:88svh}
 .closing-card{width:min(425px,calc(100vw - 32px));padding:38px 28px 29px;border:1px solid var(--line);background:rgba(4,4,4,.95);text-align:left}
 .closing-card p:not(.brand-label){margin:20px 0 30px;color:var(--muted);font-size:14px;line-height:1.6}
@@ -258,15 +296,19 @@ h1{margin:0;max-width:340px;font-size:clamp(28px,7.7vw,38px);font-weight:480;let
   .intro{font-size:13px;margin-bottom:24px}
   .actions{grid-template-columns:1fr 1fr}
   .content-section{padding:70px 16px}
-  .section-head{grid-template-columns:1fr;gap:18px;padding:28px 22px}
-  .feature-list{grid-template-columns:1fr}
-  .feature{min-height:auto;padding:25px 22px;border-right:0;border-bottom:1px solid var(--line)}
-  .feature:last-child{border-bottom:0}.feature-index{margin-bottom:25px}
+  .launcher-preview-section{padding-left:12px;padding-right:12px}
+  .launcher-showcase{width:100%;perspective:900px}
+  .preview-scene{padding:19vw 2vw 22vw}
+  .launcher-preview{--preview-rx:4deg;--preview-ry:-3deg}
+  .launcher-preview::before{inset:10px -8px -10px 8px;transform:translateZ(-20px)}
+  .launcher-preview-frame{padding:3px;transform:translateZ(14px)}
+  .launcher-preview::after{transform:translateZ(15px)}
   .document-head,.document-content{padding-left:23px;padding-right:23px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
   [data-reveal]{opacity:1;transform:none}.scroll-cue span{animation:none}
+  .launcher-preview{--preview-rx:4deg;--preview-ry:-6deg;--preview-lift:0px}
 }
 `;
 
@@ -320,16 +362,13 @@ function home() {
       </section>
 
       <section class="content-section" id="library">
-        <div class="section-card" data-reveal>
-          <header class="section-head">
-            <p class="section-number">01 / HOW IT WORKS</p>
-            <h2>Pick a game.<br>Add your mods.</h2>
-            <p>Each profile keeps its own mods and settings, so one setup won't affect another.</p>
-          </header>
-          <div class="feature-list">
-            <article class="feature"><span class="feature-index">01 / GAME</span><h3>Pick a game.</h3><p>Choose one of the games Aster supports.</p></article>
-            <article class="feature"><span class="feature-index">02 / MODS</span><h3>Add mods.</h3><p>Install what you want and remove what you don't.</p></article>
-            <article class="feature"><span class="feature-index">03 / PLAY</span><h3>Press play.</h3><p>Your setup is saved for next time.</p></article>
+        <div class="launcher-showcase" data-reveal>
+          <div class="preview-scene">
+            <figure class="launcher-preview">
+              <div class="launcher-preview-frame">
+                <img src="/launcher-preview.png" alt="Aster Launcher showing the Minecraft game page" loading="lazy" decoding="async">
+              </div>
+            </figure>
           </div>
         </div>
       </section>
