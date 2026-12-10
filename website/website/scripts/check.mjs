@@ -33,7 +33,10 @@ try {
   assert.ok(home.includes('src="/launcher-preview.png"'));
   assert.ok(home.includes('class="launcher-preview"'));
   assert.ok(home.includes("Aster Launcher showing the Minecraft game page"));
-  assert.ok(home.includes("Ready when<br>you are."));
+  assert.ok(home.includes('class="brand-mark"'));
+  assert.ok(home.includes('src="/aster-icon.png"'));
+  assert.ok(!home.includes("Ready when<br>you are."));
+  assert.ok(!home.includes("closing-section"));
   assert.ok(!home.includes("Built around"));
   assert.ok(!home.includes("taking shape"));
   assert.ok(home.includes("scrollbar-width:none"));
@@ -42,6 +45,7 @@ try {
   assert.ok(siteScript.includes("densityProgress"));
   assert.ok(siteScript.includes('addEventListener("pointermove"'));
   assert.ok(siteScript.includes('querySelector(".launcher-preview")'));
+  assert.ok(siteScript.includes('querySelector(".launcher-preview-section")'));
   assert.ok(home.includes("/aster-core-loop.mp4"));
   assert.ok(home.includes("Manage your games, mods and profiles"));
   assert.ok(!home.includes("DOWNLOAD 0.7.9"));

@@ -142,21 +142,35 @@ const SITE_JS = `
   mediaQuery.addEventListener?.("change", restartPixels);
 
   const launcherPreview = document.querySelector(".launcher-preview");
+  const previewSection = document.querySelector(".launcher-preview-section");
+  let previewMotionFrame = 0;
   const resetPreview = () => {
+    window.cancelAnimationFrame(previewMotionFrame);
     launcherPreview?.style.removeProperty("--preview-rx");
     launcherPreview?.style.removeProperty("--preview-ry");
     launcherPreview?.style.removeProperty("--preview-lift");
+    launcherPreview?.style.removeProperty("--preview-x");
+    launcherPreview?.style.removeProperty("--preview-y");
+    launcherPreview?.style.removeProperty("--shine-x");
+    launcherPreview?.style.removeProperty("--shine-y");
   };
-  launcherPreview?.addEventListener("pointermove", (event) => {
+  previewSection?.addEventListener("pointermove", (event) => {
     if (mediaQuery.matches || event.pointerType === "touch") return;
-    const bounds = launcherPreview.getBoundingClientRect();
+    const bounds = previewSection.getBoundingClientRect();
     const x = (event.clientX - bounds.left) / bounds.width - 0.5;
     const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    launcherPreview.style.setProperty("--preview-rx", (4 - y * 7) + "deg");
-    launcherPreview.style.setProperty("--preview-ry", (x * 12) + "deg");
-    launcherPreview.style.setProperty("--preview-lift", "-8px");
+    window.cancelAnimationFrame(previewMotionFrame);
+    previewMotionFrame = window.requestAnimationFrame(() => {
+      launcherPreview.style.setProperty("--preview-rx", (3 - y * 18) + "deg");
+      launcherPreview.style.setProperty("--preview-ry", (x * 28) + "deg");
+      launcherPreview.style.setProperty("--preview-lift", "-12px");
+      launcherPreview.style.setProperty("--preview-x", (x * 22) + "px");
+      launcherPreview.style.setProperty("--preview-y", (y * 14) + "px");
+      launcherPreview.style.setProperty("--shine-x", ((x + 0.5) * 100) + "%");
+      launcherPreview.style.setProperty("--shine-y", ((y + 0.5) * 100) + "%");
+    });
   }, { passive: true });
-  launcherPreview?.addEventListener("pointerleave", resetPreview);
+  previewSection?.addEventListener("pointerleave", resetPreview);
   mediaQuery.addEventListener?.("change", resetPreview);
 
   const revealItems = Array.from(document.querySelectorAll("[data-reveal]"));
@@ -216,6 +230,9 @@ a{color:inherit}
 .core-visual::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 45px rgba(0,0,0,.42)}
 .core-copy{padding:31px 28px 27px}
 .brand-label{margin:0 0 18px;color:#a8a8a8;font-size:10px;font-weight:650;letter-spacing:.19em}
+.brand-lockup{display:flex;align-items:center;gap:11px;margin:0 0 18px}
+.brand-lockup .brand-label{margin:0}
+.brand-mark{width:28px;height:28px;display:block;object-fit:contain}
 h1{margin:0;max-width:340px;font-size:clamp(28px,7.7vw,38px);font-weight:480;letter-spacing:-.035em;line-height:1.06}
 .intro{margin:17px 0 30px;max-width:355px;color:var(--muted);font-size:14px;line-height:1.55}
 .actions{display:grid;grid-template-columns:auto 1fr;gap:9px;align-items:center}
@@ -244,10 +261,11 @@ h1{margin:0;max-width:340px;font-size:clamp(28px,7.7vw,38px);font-weight:480;let
   filter:blur(38px);transform:rotate(-3deg)
 }
 .launcher-preview{
-  --preview-rx:5deg;--preview-ry:-9deg;--preview-lift:0px;
+  --preview-rx:5deg;--preview-ry:-9deg;--preview-lift:0px;--preview-x:0px;--preview-y:0px;
+  --shine-x:24%;--shine-y:18%;
   position:relative;margin:0;transform-style:preserve-3d;
-  transform:translateY(var(--preview-lift)) rotateX(var(--preview-rx)) rotateY(var(--preview-ry));
-  transition:transform .28s cubic-bezier(.2,.8,.2,1);will-change:transform
+  transform:translate3d(var(--preview-x),calc(var(--preview-y) + var(--preview-lift)),0) rotateX(var(--preview-rx)) rotateY(var(--preview-ry));
+  transition:transform .2s cubic-bezier(.2,.8,.2,1);will-change:transform
 }
 .launcher-preview::before{
   content:"";position:absolute;z-index:-2;inset:22px -22px -22px 22px;
@@ -256,7 +274,7 @@ h1{margin:0;max-width:340px;font-size:clamp(28px,7.7vw,38px);font-weight:480;let
 }
 .launcher-preview::after{
   content:"";position:absolute;z-index:2;inset:1px;pointer-events:none;
-  background:linear-gradient(112deg,rgba(255,255,255,.15),transparent 16%,transparent 72%,rgba(255,255,255,.055));
+  background:radial-gradient(circle at var(--shine-x) var(--shine-y),rgba(255,255,255,.2),transparent 23%),linear-gradient(112deg,rgba(255,255,255,.12),transparent 16%,transparent 72%,rgba(255,255,255,.055));
   box-shadow:inset 0 0 45px rgba(0,0,0,.35);transform:translateZ(30px)
 }
 .launcher-preview-frame{
@@ -265,11 +283,6 @@ h1{margin:0;max-width:340px;font-size:clamp(28px,7.7vw,38px);font-weight:480;let
   transform:translateZ(28px)
 }
 .launcher-preview img{display:block;width:100%;height:auto;background:#050505}
-.closing-card h2{margin:0;font-size:clamp(32px,5vw,54px);font-weight:480;letter-spacing:-.04em;line-height:1.02}
-.closing-section{min-height:88svh}
-.closing-card{width:min(425px,calc(100vw - 32px));padding:38px 28px 29px;border:1px solid var(--line);background:rgba(4,4,4,.95);text-align:left}
-.closing-card p:not(.brand-label){margin:20px 0 30px;color:var(--muted);font-size:14px;line-height:1.6}
-.closing-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .site-footer{position:relative;z-index:1;display:flex;justify-content:center;gap:16px;padding:0 20px 28px;color:#777;font-size:11px}
 .site-footer a{text-decoration:none}.site-footer a:hover,.site-footer a:focus-visible{color:#fff}
 [data-reveal]{opacity:0;transform:translateY(34px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1)}
@@ -348,7 +361,7 @@ function home() {
             <video src="/aster-core-loop.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
           </div>
           <div class="core-copy">
-            <p class="brand-label">ASTER LAUNCHER</p>
+            <div class="brand-lockup"><img class="brand-mark" src="/aster-icon.png" alt=""><p class="brand-label">ASTER LAUNCHER</p></div>
             <h1 id="hero-title">Your mods.<br>One launcher.</h1>
             <p class="intro">Manage your games, mods and profiles in one place.</p>
             <div class="actions">
@@ -373,14 +386,6 @@ function home() {
         </div>
       </section>
 
-      <section class="content-section closing-section">
-        <div class="closing-card" data-reveal>
-          <p class="brand-label">ASTER / VERSION ${CURRENT_VERSION}</p>
-          <h2>Ready when<br>you are.</h2>
-          <p>Download Aster for Windows and start building your setup.</p>
-          <div class="closing-actions"><a class="action" href="#content">Back to top</a><a class="action action-primary" href="${DOWNLOAD_URL}" download>Download Aster</a></div>
-        </div>
-      </section>
       <footer class="site-footer"><span>© 2026 Aster</span><a href="/privacy">Privacy</a><a href="/legal">Legal</a></footer>
     </main>`,
   });
